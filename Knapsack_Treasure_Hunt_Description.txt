@@ -1,0 +1,110 @@
+Knapsack Treasure Hunt - Game Description
+
+1) Overview
+Knapsack Treasure Hunt is a learning-focused mini-game for Design and Analysis of Algorithms (DAA). The player is presented with a set of treasure items, each with a weight and value. The goal is to select a subset of items to carry in a backpack without exceeding a fixed weight capacity and to maximize the total value collected.
+
+The game showcases two classic strategies for the 0/1 Knapsack problem:
+- Greedy heuristic (by value/weight ratio)
+- Dynamic Programming (DP) for the optimal 0/1 solution
+
+The player’s chosen selection is compared side-by-side against the Greedy result and the Optimal DP result to highlight differences between heuristics and optimal algorithms.
+
+2) Learning Objectives
+- Understand the trade-offs between heuristic approaches and optimal algorithms.
+- Visualize how item weight and value affect selection under a capacity constraint.
+- Interpret V/W ratio and why it is not always optimal for 0/1 Knapsack.
+- Observe reconstruction of an optimal set using DP.
+
+3) Gameplay Flow
+Step 0 - Start Gate:
+- On loading, a friendly overlay asks the player if they’re ready to start the adventure. On acceptance, the game reveals the UI, plays a short background music intro (single run) with a smooth fade-out, and shows a subtle particle animation.
+
+Step 1 - Configure:
+- Backpack Capacity: Set the maximum weight.
+- Number of Items: Choose how many random items to generate.
+
+Step 2 - Generate Items:
+- Click “Generate Items” to create a new randomized list of treasures. Each item has:
+  - Weight (W)
+  - Value (V)
+  - V/W ratio (displayed for reference)
+
+Step 3 - Select Items:
+- Click “Add to Backpack” on item cards to select them. A progress bar shows how much capacity is used. Items that would exceed capacity are disabled.
+- A light “coin sparkle” sound effect plays when adding an item.
+
+Step 4 - Finalize:
+- Click “Finalize Selection” to lock in the choice and see a comparison of:
+  - Player’s Selection
+  - Greedy (by V/W ratio)
+  - Optimal (DP 0/1 Knapsack)
+- Each panel shows a table with chosen items, total weight, and total value.
+
+Step 5 - Recommendations (for the Player’s selection):
+- Quick Fills: Items that still fit the remaining capacity, ranked by V/W.
+- Beneficial Swaps: One-for-one swaps that increase the total value while respecting capacity.
+- Optimal Hints: Items to consider adding/removing based on differences from the optimal DP set.
+
+4) Controls
+- Capacity slider and number box: Set backpack maximum weight.
+- Item count slider and number box: Set how many items to generate.
+- Generate Items: Create a new randomized item set.
+- Reset: Remove all selected items.
+- Finalize Selection: Show results and recommendations.
+
+5) Scoring and Feedback
+- Total Value: Sum of values of selected items (displayed per result panel).
+- Total Weight: Sum of weights of selected items (displayed per result panel).
+- Visual and audio feedback:
+  - Capacity usage bar updates in real-time.
+  - “Too Heavy” label prevents over-capacity choices.
+  - Coin sound on valid addition.
+  - Start overlay music and particles for a polished experience.
+
+6) Algorithms Explained
+6.1) Greedy Heuristic (V/W ratio):
+- Sort items by value/weight ratio in descending order.
+- Pick items in that order while they still fit.
+- Strengths: Simple and fast; often performs well.
+- Limitation: Not guaranteed optimal for 0/1 Knapsack; may miss combinations where a lower ratio item enables a better overall set.
+
+6.2) Dynamic Programming (0/1 Knapsack):
+- Builds a DP table dp[i][w] = best value attainable using the first i items with capacity w.
+- Recurrence: dp[i][w] = max(dp[i-1][w], dp[i-1][w - weight[i]] + value[i]) when weight[i] <= w; otherwise dp[i][w] = dp[i-1][w].
+- Reconstruction identifies which items were taken by walking back through the table.
+- Guarantees the optimal set for 0/1 Knapsack.
+
+7) Random Item Generation
+- Each playthrough generates a fresh set of items with random weight and value in predefined ranges. This encourages exploration of different scenarios and illustrates how algorithm performance can vary across instances.
+
+8) UI Elements
+- Start Overlay: A consent/intro screen with a ready button.
+- Controls Panel: Capacity and item count controls, generate/reset buttons, and a capacity usage bar.
+- Items Grid: Cards showing item name, weight, value, and V/W ratio with an action button.
+- Results Section: Three side-by-side panels (Player, Greedy, DP) with tables and totals.
+- Recommendations: Guidance to improve the Player’s selection.
+- Toast Messages: Small, non-intrusive notifications for actions or constraints.
+
+9) Sound and Animation
+- Start: A brief, adventurous background track is played once and smoothly faded out as the game begins, paired with a particle burst.
+- Selection: A soft “coin sparkle” sound plays on adding an item.
+- Animations: Overlay entrance/exit transitions, subtle hover and selection highlights, and particle effects for delightful feedback.
+
+10) How to Run
+- Open index.html in a modern browser (Chrome, Edge, Firefox). No server required.
+- Ensure adventure_bgm.mp3 is placed next to index.html for the intro BGM.
+
+11) Notes for Presentation
+- Emphasize that Greedy is a heuristic and can be suboptimal in 0/1 Knapsack.
+- Highlight DP’s table-based approach and reconstruction for the optimal solution.
+- Use the Recommendations section to discuss small changes that improve outcomes (capacity fillers and single-item swaps).
+- Toggle capacity and regenerate items to show different algorithm behaviors.
+
+12) Ideas for Extensions
+- Add a mute/unmute toggle and volume control.
+- Allow fixed item sets for reproducible classroom demos.
+- Show the DP table visualization and backtracking arrows.
+- Add multi-item swap recommendations.
+- Export results to CSV or image for reports.
+
+

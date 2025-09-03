@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knapsack Treasure Hunt</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Start Overlay Gate -->
+    <div id="gateOverlay" class="overlay">
+      <div class="overlay-card">
+        <h2>Ready for the Knapsack Treasure Hunt?</h2>
+        <p class="muted">A daring quest awaits. Choose your treasures wisely within the weight limit. Are you ready to take on this dare?</p>
+        <div class="overlay-actions">
+          <button id="startBtn" class="btn success">I'm Ready</button>
+          <button id="cancelBtn" class="btn ghost">Not Now</button>
+        </div>
+        <small class="muted">You can start anytime. We'll be right here.</small>
+      </div>
+    </div>
+
+    <header class="app-header">
+      <div class="container">
+        <h1>Knapsack Treasure Hunt</h1>
+        <p class="subtitle">DAA Project • Explore Greedy vs Dynamic Programming (0/1 Knapsack)</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Controls -->
+      <section class="panel controls">
+        <div class="control-row">
+          <div class="control">
+            <label for="capacityInput">Backpack Capacity (max weight)</label>
+            <div class="inline">
+              <input type="range" id="capacityInput" min="10" max="100" value="50" />
+              <input type="number" id="capacityNumber" min="10" max="100" value="50" />
+              <span class="unit">weight</span>
+            </div>
+          </div>
+          <div class="control">
+            <label for="itemCount">Number of Items</label>
+            <div class="inline">
+              <input type="range" id="itemCount" min="6" max="20" value="10" />
+              <input type="number" id="itemCountNumber" min="6" max="20" value="10" />
+              <span class="unit">items</span>
+            </div>
+          </div>
+          <div class="control buttons">
+            <button id="generateBtn" class="btn primary">Generate Items</button>
+            <button id="resetBtn" class="btn ghost">Reset</button>
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <div class="progress-meta">
+            <strong>Backpack Usage:</strong>
+            <span id="usageText">0 / 50</span>
+          </div>
+          <div class="progress">
+            <div id="usageBar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <button id="finalizeBtn" class="btn success">Finalize Selection</button>
+        </div>
+      </section>
+
+      <!-- Items Grid -->
+      <section class="panel">
+        <h2>Treasure Items</h2>
+        <div id="itemsGrid" class="grid"></div>
+        <p id="emptyState" class="muted">Click "Generate Items" to start the hunt!</p>
+      </section>
+
+      <!-- Results -->
+      <section id="resultsSection" class="panel results hidden">
+        <h2>Results Comparison</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <h3>Player's Selection</h3>
+            <div id="playerResults"></div>
+          </div>
+          <div class="result-card">
+            <h3>Greedy (by value/weight)</h3>
+            <div id="greedyResults"></div>
+          </div>
+          <div class="result-card">
+            <h3>Optimal (DP 0/1 Knapsack)</h3>
+            <div id="dpResults"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">
+        <span>Built for DAA • Greedy vs DP demonstration</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+    <audio id="bgm" preload="auto">
+      <source src="adventure_bgm.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
